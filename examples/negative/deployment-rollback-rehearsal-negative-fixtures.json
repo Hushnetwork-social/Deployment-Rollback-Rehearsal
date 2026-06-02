@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "deployment-rollback-rehearsal-negative-fixtures.v1",
+  "producerFeature": "FEAT-162",
+  "sourceId": "DEPLOYMENT-ROLLBACK-REHEARSAL-v0.1.0",
+  "cases": [
+    {
+      "caseId": "NEG-STALE-READINESS-REGISTER",
+      "mutation": "baselineRegister.registerVersionId=RDY-REG-v0.1.6",
+      "expectedDiagnostic": "FEAT162_STALE_READINESS_BASELINE"
+    },
+    {
+      "caseId": "NEG-MISSING-FEAT132-PROOF",
+      "mutation": "remove upstreamBaselines.feat132",
+      "expectedDiagnostic": "FEAT162_MISSING_FEAT132_REF"
+    },
+    {
+      "caseId": "NEG-STALE-FEAT143-REF",
+      "mutation": "upstreamBaselines.feat143.producerFeature=FEAT-000",
+      "expectedDiagnostic": "FEAT162_STALE_FEAT143_REF"
+    },
+    {
+      "caseId": "NEG-STALE-FEAT144-REF",
+      "mutation": "upstreamBaselines.feat144.producerFeature=FEAT-000",
+      "expectedDiagnostic": "FEAT162_STALE_FEAT144_REF"
+    },
+    {
+      "caseId": "NEG-UNKNOWN-EMERGENCY-CLASSIFICATION",
+      "mutation": "DEPLOY-ROLLBACK-EMERGENCY-OPEN-ELECTION.expectedResult=unknown",
+      "expectedDiagnostic": "FEAT162_EMERGENCY_POLICY_INVALID"
+    },
+    {
+      "caseId": "NEG-MISSING-WEBCLIENT-OBSERVED-PROOF",
+      "mutation": "remove DEPLOY-ROLLBACK-WEBCLIENT-OBSERVED-PROOF",
+      "expectedDiagnostic": "FEAT162_REQUIRED_SCENARIO_MISSING"
+    },
+    {
+      "caseId": "NEG-DIRECT-REGISTER-MUTATION",
+      "mutation": "scorePolicy.directRegisterMutation=true",
+      "expectedDiagnostic": "FEAT162_DIRECT_REGISTER_MUTATION_FORBIDDEN"
+    },
+    {
+      "caseId": "NEG-OVERCLAIM-SCORE-TO-10",
+      "mutation": "scorePolicy.proposedScoreTo=10",
+      "expectedDiagnostic": "FEAT162_SCORE_OVERCLAIM_FORBIDDEN"
+    },
+    {
+      "caseId": "NEG-PRIVATE-LOCAL-PATH",
+      "mutation": "readinessOutput.readinessFragment=C:\\private\\readiness.json",
+      "expectedDiagnostic": "FEAT162_LOCAL_ABSOLUTE_PATH_FORBIDDEN"
+    },
+    {
+      "caseId": "NEG-RESTRICTED-MATERIAL-PUBLISHED",
+      "mutation": "restrictedEvidenceRefs[0].payloadPublished=true",
+      "expectedDiagnostic": "FEAT162_RESTRICTED_PAYLOAD_FORBIDDEN"
+    }
+  ]
+}

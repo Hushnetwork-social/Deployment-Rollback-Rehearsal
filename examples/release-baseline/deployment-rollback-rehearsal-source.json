@@ -1,0 +1,376 @@
+{
+  "schemaVersion": "deployment-rollback-rehearsal-source.v1",
+  "sourceId": "DEPLOYMENT-ROLLBACK-REHEARSAL-v0.1.0",
+  "producerFeature": "FEAT-162",
+  "status": "accepted",
+  "generatedAt": "2026-06-02T00:00:00Z",
+  "baselineRegister": {
+    "registerVersionId": "RDY-REG-v0.1.7",
+    "registerVersion": "v0.1.7",
+    "status": "AcceptedInternal",
+    "totalScore": 80,
+    "internalAuditTargetScore": 95,
+    "dimensionId": "RDY-DIM-006",
+    "dimensionName": "Trusted deployment ceremony",
+    "currentScore": 8,
+    "proposedScore": 9,
+    "targetBlockerId": "RDY-BLOCK-INTERNAL_AUDIT_95_DIM006-001",
+    "blockerOwnerFeatureId": "FEAT-162"
+  },
+  "upstreamBaselines": {
+    "feat132": {
+      "producerFeature": "FEAT-132",
+      "evidenceId": "RDY-EVID-AT-RDY-005-FEAT-132-001",
+      "dimensionId": "RDY-DIM-006",
+      "publicRepository": "https://github.com/Hushnetwork-social/Deployment-Proof-Packages",
+      "publicBranch": "main",
+      "publicCommit": "5ec9f5ee2418ddc5f72e5953089ac158d13105db",
+      "ceremonyId": "DPC-REHEARSAL-20260519-001",
+      "webClientProofId": "DPP-WEB-20260519-001",
+      "serverProofId": "DPP-SERVER-20260519-001",
+      "proofSetId": "DPS-REHEARSAL-20260519-001",
+      "ledgerId": "DPBL-REHEARSAL-20260519-001",
+      "readinessFragmentHash": "98529aa18670372511f28750515e2837e6384403e1e03e690f64ae527b1272a6"
+    },
+    "feat143": {
+      "producerFeature": "FEAT-143",
+      "status": "accepted_with_limitations",
+      "role": "server runtime deployment proof binding ledger",
+      "referenceHash": "2f212db050ac1cb0fc07b33995212f4cbbf06f4589f6364623ed7bbf1435a0f2"
+    },
+    "feat144": {
+      "producerFeature": "FEAT-144",
+      "status": "completed",
+      "role": "observed WebClient proof handshake with limitation wording",
+      "referenceHash": "6dfea47eb4220d7d2fa62a5e6215ed8dd8fc969ce02ff664d25f8593e32e27fc"
+    },
+    "feat154": {
+      "producerFeature": "FEAT-154",
+      "status": "completed",
+      "role": "production-like operational context",
+      "referenceHash": "6cfa9292164492a9993fa44e2a9e0ed0c84b5e6fa09e1f92a54fe0ce88aef482"
+    },
+    "feat156": {
+      "producerFeature": "FEAT-156",
+      "status": "completed",
+      "role": "readiness promotion register owner",
+      "referenceHash": "b818e4146d2872d9bafa796a780dcaedaa60c056241cae2b5737d8818def17d1"
+    },
+    "feat161": {
+      "producerFeature": "FEAT-161",
+      "status": "completed",
+      "role": "custody impact rehearsal handoff",
+      "referenceHash": "4c71eaa1236f9d770be22331e6302cb951be7232cf19ad7a5ddb111a90aa59e9"
+    }
+  },
+  "scorePolicy": {
+    "dimensionId": "RDY-DIM-006",
+    "proposedScoreFrom": 8,
+    "proposedScoreTo": 9,
+    "directRegisterMutation": false,
+    "doesNotMutateRegister": true,
+    "canonicalRegisterMutationOwner": "later_internal_audit_95_promotion_pass",
+    "scoreMovementBlockedUnlessAllCasesPass": true
+  },
+  "rehearsalMatrix": {
+    "defaultValidationMode": "deterministic_rehearsal_fixture",
+    "liveDeploymentRequiredForDefaultValidation": false,
+    "scenarios": [
+      {
+        "scenarioId": "DEPLOY-ROLLBACK-ACCEPTED-FEAT132-BASELINE",
+        "category": "accepted_baseline",
+        "description": "Confirms accepted FEAT-132 deployment proof package refs are current.",
+        "gateIds": ["AT-RDY-005"],
+        "expectedResult": "pass",
+        "safeResultCodes": ["accepted_feat132_baseline_verified"],
+        "readinessImpact": "supports_score_proposal",
+        "proofRefs": ["DPC-REHEARSAL-20260519-001", "DPS-REHEARSAL-20260519-001"],
+        "restrictedEvidenceRefs": [
+          {
+            "refId": "RESTRICTED-FEAT132-DEPLOYMENT-HANDOFF",
+            "visibility": "restricted_reviewer",
+            "hash": "98529aa18670372511f28750515e2837e6384403e1e03e690f64ae527b1272a6",
+            "payloadPublished": false
+          }
+        ],
+        "requiredForScore": true
+      },
+      {
+        "scenarioId": "DEPLOY-ROLLBACK-SECOND-CEREMONY",
+        "category": "second_ceremony",
+        "description": "Records a second deterministic deployment ceremony with server and WebClient proof refs.",
+        "gateIds": ["AT-RDY-005", "AT-RDY-017", "AT-RDY-018"],
+        "expectedResult": "pass",
+        "safeResultCodes": ["second_ceremony_hash_bound"],
+        "readinessImpact": "supports_score_proposal",
+        "proofRefs": ["DPC-REHEARSAL-20260602-002", "DPP-WEB-20260602-002", "DPP-SERVER-20260602-002"],
+        "restrictedEvidenceRefs": [
+          {
+            "refId": "RESTRICTED-SECOND-CEREMONY-EVIDENCE",
+            "visibility": "restricted_reviewer",
+            "hash": "1111111111111111111111111111111111111111111111111111111111111111",
+            "payloadPublished": false
+          }
+        ],
+        "requiredForScore": true
+      },
+      {
+        "scenarioId": "DEPLOY-ROLLBACK-NO-CHANGE-FREEZE",
+        "category": "no_change",
+        "description": "Confirms no-change freeze evidence does not create a false proof movement.",
+        "gateIds": ["AT-RDY-005"],
+        "expectedResult": "pass",
+        "safeResultCodes": ["no_change_freeze_verified"],
+        "readinessImpact": "supports_score_proposal",
+        "proofRefs": ["DPC-REHEARSAL-20260602-002"],
+        "restrictedEvidenceRefs": [],
+        "requiredForScore": true
+      },
+      {
+        "scenarioId": "DEPLOY-ROLLBACK-NON-VOTING-CHANGE",
+        "category": "non_voting_change",
+        "description": "Confirms a non-voting surface change is classified without bypassing proof checks.",
+        "gateIds": ["AT-RDY-005"],
+        "expectedResult": "pass",
+        "safeResultCodes": ["non_voting_change_classified"],
+        "readinessImpact": "supports_score_proposal",
+        "proofRefs": ["DPC-REHEARSAL-20260602-002"],
+        "restrictedEvidenceRefs": [],
+        "requiredForScore": true
+      },
+      {
+        "scenarioId": "DEPLOY-ROLLBACK-OPERATIONAL-CONFIG-CHANGE",
+        "category": "operational_config_change",
+        "description": "Records public-safe rerun checks for an operational configuration change.",
+        "gateIds": ["AT-RDY-005", "AT-RDY-017"],
+        "expectedResult": "pass",
+        "safeResultCodes": ["operational_config_rerun_checks_passed"],
+        "readinessImpact": "supports_score_proposal",
+        "proofRefs": ["FEAT-143-runtime-deployment-proof-binding-ledger-v1"],
+        "restrictedEvidenceRefs": [
+          {
+            "refId": "RESTRICTED-OPERATIONAL-CONFIG-CHANGE",
+            "visibility": "restricted_reviewer",
+            "hash": "2222222222222222222222222222222222222222222222222222222222222222",
+            "payloadPublished": false
+          }
+        ],
+        "requiredForScore": true
+      },
+      {
+        "scenarioId": "DEPLOY-ROLLBACK-TO-LAST-ACCEPTED",
+        "category": "rollback",
+        "description": "Records rollback to the last accepted artifact set with before and after proof refs.",
+        "gateIds": ["AT-RDY-005", "AT-RDY-017"],
+        "expectedResult": "pass",
+        "safeResultCodes": ["rollback_to_accepted_artifact_set_verified"],
+        "readinessImpact": "supports_score_proposal",
+        "proofRefs": ["DPC-REHEARSAL-20260519-001", "DPC-REHEARSAL-20260602-002"],
+        "restrictedEvidenceRefs": [
+          {
+            "refId": "RESTRICTED-ROLLBACK-BINDING-EVIDENCE",
+            "visibility": "restricted_reviewer",
+            "hash": "3333333333333333333333333333333333333333333333333333333333333333",
+            "payloadPublished": false
+          }
+        ],
+        "requiredForScore": true
+      },
+      {
+        "scenarioId": "DEPLOY-ROLLBACK-EMERGENCY-OPEN-ELECTION",
+        "category": "emergency_change",
+        "description": "Records public-safe emergency-change reason code, accountability role, rerun checks, and lifecycle impact.",
+        "gateIds": ["AT-RDY-005", "AT-RDY-017"],
+        "expectedResult": "pass",
+        "safeResultCodes": ["emergency_change_rerun_checks_passed"],
+        "readinessImpact": "supports_score_proposal",
+        "proofRefs": ["FEAT-143-runtime-deployment-proof-binding-ledger-v1"],
+        "restrictedEvidenceRefs": [
+          {
+            "refId": "RESTRICTED-EMERGENCY-CHANGE-EVIDENCE",
+            "visibility": "restricted_reviewer",
+            "hash": "4444444444444444444444444444444444444444444444444444444444444444",
+            "payloadPublished": false
+          }
+        ],
+        "requiredForScore": true
+      },
+      {
+        "scenarioId": "DEPLOY-ROLLBACK-WEBCLIENT-OBSERVED-PROOF",
+        "category": "webclient_observed_proof",
+        "description": "Confirms observed WebClient proof is included with FEAT-144 limitation wording.",
+        "gateIds": ["AT-RDY-018"],
+        "expectedResult": "degraded",
+        "safeResultCodes": ["webclient_observed_proof_limitation_preserved"],
+        "readinessImpact": "records_residual_risk",
+        "proofRefs": ["FEAT-144-observed-webclient-proof-handshake"],
+        "restrictedEvidenceRefs": [],
+        "requiredForScore": true
+      },
+      {
+        "scenarioId": "DEPLOY-ROLLBACK-CUSTODY-IMPACT-CHECK",
+        "category": "custody_impact",
+        "description": "Confirms custody-impacting deployment profiles consume current FEAT-161 handoff refs.",
+        "gateIds": ["AT-RDY-002", "AT-RDY-005"],
+        "expectedResult": "pass",
+        "safeResultCodes": ["custody_impact_handoff_current"],
+        "readinessImpact": "supports_score_proposal",
+        "proofRefs": ["kms-custody-rehearsal/v0.1.0"],
+        "restrictedEvidenceRefs": [
+          {
+            "refId": "RESTRICTED-CUSTODY-IMPACT-HANDOFF",
+            "visibility": "restricted_reviewer",
+            "hash": "5555555555555555555555555555555555555555555555555555555555555555",
+            "payloadPublished": false
+          }
+        ],
+        "requiredForScore": true
+      },
+      {
+        "scenarioId": "DEPLOY-ROLLBACK-RESTRICTED-BOUNDARY",
+        "category": "restricted_boundary",
+        "description": "Confirms private deployment, emergency, custody, and voter material remains restricted.",
+        "gateIds": ["AT-RDY-005"],
+        "expectedResult": "restricted_only",
+        "safeResultCodes": ["restricted_boundary_preserved"],
+        "readinessImpact": "preserves_private_boundary",
+        "proofRefs": [],
+        "restrictedEvidenceRefs": [
+          {
+            "refId": "RESTRICTED-BOUNDARY-INDEX",
+            "visibility": "restricted_reviewer",
+            "hash": "6666666666666666666666666666666666666666666666666666666666666666",
+            "payloadPublished": false
+          }
+        ],
+        "requiredForScore": true
+      }
+    ]
+  },
+  "negativeMatrix": [
+    {
+      "caseId": "NEG-STALE-READINESS-REGISTER",
+      "mutation": "baselineRegister.registerVersionId=RDY-REG-v0.1.6",
+      "expectedDiagnostic": "FEAT162_STALE_READINESS_BASELINE"
+    },
+    {
+      "caseId": "NEG-MISSING-FEAT132-PROOF",
+      "mutation": "remove upstreamBaselines.feat132",
+      "expectedDiagnostic": "FEAT162_MISSING_FEAT132_REF"
+    },
+    {
+      "caseId": "NEG-STALE-FEAT143-REF",
+      "mutation": "upstreamBaselines.feat143.producerFeature=FEAT-000",
+      "expectedDiagnostic": "FEAT162_STALE_FEAT143_REF"
+    },
+    {
+      "caseId": "NEG-STALE-FEAT144-REF",
+      "mutation": "upstreamBaselines.feat144.producerFeature=FEAT-000",
+      "expectedDiagnostic": "FEAT162_STALE_FEAT144_REF"
+    },
+    {
+      "caseId": "NEG-UNKNOWN-EMERGENCY-CLASSIFICATION",
+      "mutation": "DEPLOY-ROLLBACK-EMERGENCY-OPEN-ELECTION.expectedResult=unknown",
+      "expectedDiagnostic": "FEAT162_EMERGENCY_POLICY_INVALID"
+    },
+    {
+      "caseId": "NEG-MISSING-WEBCLIENT-OBSERVED-PROOF",
+      "mutation": "remove DEPLOY-ROLLBACK-WEBCLIENT-OBSERVED-PROOF",
+      "expectedDiagnostic": "FEAT162_REQUIRED_SCENARIO_MISSING"
+    },
+    {
+      "caseId": "NEG-DIRECT-REGISTER-MUTATION",
+      "mutation": "scorePolicy.directRegisterMutation=true",
+      "expectedDiagnostic": "FEAT162_DIRECT_REGISTER_MUTATION_FORBIDDEN"
+    },
+    {
+      "caseId": "NEG-OVERCLAIM-SCORE-TO-10",
+      "mutation": "scorePolicy.proposedScoreTo=10",
+      "expectedDiagnostic": "FEAT162_SCORE_OVERCLAIM_FORBIDDEN"
+    },
+    {
+      "caseId": "NEG-PRIVATE-LOCAL-PATH",
+      "mutation": "readinessOutput.readinessFragment=C:\\private\\readiness.json",
+      "expectedDiagnostic": "FEAT162_LOCAL_ABSOLUTE_PATH_FORBIDDEN"
+    },
+    {
+      "caseId": "NEG-RESTRICTED-MATERIAL-PUBLISHED",
+      "mutation": "restrictedEvidenceRefs[0].payloadPublished=true",
+      "expectedDiagnostic": "FEAT162_RESTRICTED_PAYLOAD_FORBIDDEN"
+    }
+  ],
+  "packageLayout": {
+    "targetPackagePath": "Deployment-Proof-Packages/rehearsals/deployment-rollback-emergency/DRR-REHEARSAL-20260602-001/",
+    "expectedArtifacts": [
+      "deployment-rollback-rehearsal-manifest.json",
+      "validation/second-ceremony-summary.json",
+      "validation/rollback-binding-summary.json",
+      "validation/emergency-change-summary.json",
+      "validation/webclient-observed-proof-summary.json",
+      "validation/no-secret-scan-result.json",
+      "readiness/deployment-rollback-readiness-fragment.json",
+      "readiness/deployment-rollback-score-proposal.json",
+      "handoff/deployment-rollback-downstream-handoff.json",
+      "handoff/reviewer-guide.md",
+      "restricted/restricted-evidence-index.schema-note.md",
+      "README.md"
+    ],
+    "expectedSecondCeremonyArtifacts": [
+      "deployment-ceremony-manifest.json",
+      "deployment-ceremony.json",
+      "readiness-fragment.json",
+      "downstream-handoff.json",
+      "public-safe-binding-summary.md"
+    ]
+  },
+  "publicSafety": {
+    "publicOnlyValidation": true,
+    "forbiddenMaterialClasses": [
+      "deployment_credential",
+      "private_deployment_setting",
+      "provider_identifier",
+      "raw_ci_log",
+      "runbook_internal",
+      "emergency_payload",
+      "private_screenshot",
+      "operator_identity",
+      "kms_provider_id",
+      "voter_privacy_material",
+      "private_local_path"
+    ],
+    "liveCredentialRequiredForDefaultValidation": false,
+    "directPrivateRepoDependency": false
+  },
+  "restrictedEvidenceBoundary": {
+    "payloadPublished": false,
+    "restrictedIndexPath": "hush-documents/PrivateServer_ElectronicVoting/Deployment-Rollback-Rehearsal/package/restricted-evidence-index.json",
+    "allowedPublicFields": [
+      "refId",
+      "visibility",
+      "hash",
+      "payloadPublished",
+      "safeResultCodes",
+      "readinessImpact"
+    ]
+  },
+  "readinessOutput": {
+    "readinessFragment": "readiness/deployment-rollback-readiness-fragment.json",
+    "scoreProposal": "readiness/deployment-rollback-score-proposal.json",
+    "directRegisterMutation": false
+  },
+  "downstreamConsumers": [
+    {
+      "consumerId": "FEAT-163",
+      "role": "second production-like run consumes deployment rollback context"
+    },
+    {
+      "consumerId": "FEAT-166",
+      "role": "governance handoff audit pack consumes reviewer evidence"
+    }
+  ],
+  "residualRisks": [
+    "Observed WebClient proof remains supporting evidence and does not prove every voter saw the same bundle.",
+    "Broader operating history, deployment variance, and external audit acceptance remain outside FEAT-162.",
+    "Live CD evidence, if collected, remains restricted and is not required for default public validation."
+  ]
+}

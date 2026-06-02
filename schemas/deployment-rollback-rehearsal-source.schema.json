@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hush.network/schemas/hushvoting/deployment-rollback-rehearsal-source.schema.json",
+  "title": "FEAT-162 Deployment Rollback Rehearsal Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sourceId",
+    "producerFeature",
+    "status",
+    "generatedAt",
+    "baselineRegister",
+    "upstreamBaselines",
+    "scorePolicy",
+    "rehearsalMatrix",
+    "negativeMatrix",
+    "packageLayout",
+    "publicSafety",
+    "restrictedEvidenceBoundary",
+    "readinessOutput",
+    "downstreamConsumers",
+    "residualRisks"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "deployment-rollback-rehearsal-source.v1" },
+    "sourceId": { "type": "string", "minLength": 1 },
+    "producerFeature": { "const": "FEAT-162" },
+    "status": { "enum": ["candidate", "accepted"] },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "baselineRegister": { "$ref": "#/$defs/baselineRegister" },
+    "upstreamBaselines": { "$ref": "#/$defs/upstreamBaselines" },
+    "scorePolicy": { "$ref": "#/$defs/scorePolicy" },
+    "rehearsalMatrix": { "$ref": "#/$defs/rehearsalMatrix" },
+    "negativeMatrix": {
+      "type": "array",
+      "minItems": 8,
+      "items": { "$ref": "#/$defs/negativeCase" }
+    },
+    "packageLayout": { "$ref": "#/$defs/packageLayout" },
+    "publicSafety": { "$ref": "#/$defs/publicSafety" },
+    "restrictedEvidenceBoundary": { "$ref": "#/$defs/restrictedEvidenceBoundary" },
+    "readinessOutput": { "$ref": "#/$defs/readinessOutput" },
+    "downstreamConsumers": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/downstreamConsumer" }
+    },
+    "residualRisks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^(sha256:)?[A-Fa-f0-9]{64}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^[A-Za-z]:\\\\|^/" }
+    },
+    "baselineRegister": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registerVersionId",
+        "registerVersion",
+        "status",
+        "totalScore",
+        "internalAuditTargetScore",
+        "dimensionId",
+        "dimensionName",
+        "currentScore",
+        "proposedScore",
+        "targetBlockerId",
+        "blockerOwnerFeatureId"
+      ],
+      "properties": {
+        "registerVersionId": { "const": "RDY-REG-v0.1.7" },
+        "registerVersion": { "const": "v0.1.7" },
+        "status": { "const": "AcceptedInternal" },
+        "totalScore": { "const": 80 },
+        "internalAuditTargetScore": { "const": 95 },
+        "dimensionId": { "const": "RDY-DIM-006" },
+        "dimensionName": { "const": "Trusted deployment ceremony" },
+        "currentScore": { "const": 8 },
+        "proposedScore": { "const": 9 },
+        "targetBlockerId": { "const": "RDY-BLOCK-INTERNAL_AUDIT_95_DIM006-001" },
+        "blockerOwnerFeatureId": { "const": "FEAT-162" }
+      }
+    },
+    "upstreamBaselines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["feat132", "feat143", "feat144", "feat154", "feat156", "feat161"],
+      "properties": {
+        "feat132": { "$ref": "#/$defs/feat132Baseline" },
+        "feat143": { "$ref": "#/$defs/upstreamFeatureRef" },
+        "feat144": { "$ref": "#/$defs/upstreamFeatureRef" },
+        "feat154": { "$ref": "#/$defs/upstreamFeatureRef" },
+        "feat156": { "$ref": "#/$defs/upstreamFeatureRef" },
+        "feat161": { "$ref": "#/$defs/upstreamFeatureRef" }
+      }
+    },
+    "feat132Baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "producerFeature",
+        "evidenceId",
+        "dimensionId",
+        "publicRepository",
+        "publicBranch",
+        "publicCommit",
+        "ceremonyId",
+        "webClientProofId",
+        "serverProofId",
+        "proofSetId",
+        "ledgerId",
+        "readinessFragmentHash"
+      ],
+      "properties": {
+        "producerFeature": { "const": "FEAT-132" },
+        "evidenceId": { "const": "RDY-EVID-AT-RDY-005-FEAT-132-001" },
+        "dimensionId": { "const": "RDY-DIM-006" },
+        "publicRepository": { "const": "https://github.com/Hushnetwork-social/Deployment-Proof-Packages" },
+        "publicBranch": { "const": "main" },
+        "publicCommit": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" },
+        "ceremonyId": { "const": "DPC-REHEARSAL-20260519-001" },
+        "webClientProofId": { "const": "DPP-WEB-20260519-001" },
+        "serverProofId": { "const": "DPP-SERVER-20260519-001" },
+        "proofSetId": { "const": "DPS-REHEARSAL-20260519-001" },
+        "ledgerId": { "const": "DPBL-REHEARSAL-20260519-001" },
+        "readinessFragmentHash": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "upstreamFeatureRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producerFeature", "status", "role", "referenceHash"],
+      "properties": {
+        "producerFeature": { "type": "string", "pattern": "^FEAT-[0-9]{3}$" },
+        "status": { "enum": ["completed", "accepted", "accepted_with_limitations"] },
+        "role": { "type": "string", "minLength": 1 },
+        "referenceHash": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "scorePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimensionId",
+        "proposedScoreFrom",
+        "proposedScoreTo",
+        "directRegisterMutation",
+        "doesNotMutateRegister",
+        "canonicalRegisterMutationOwner",
+        "scoreMovementBlockedUnlessAllCasesPass"
+      ],
+      "properties": {
+        "dimensionId": { "const": "RDY-DIM-006" },
+        "proposedScoreFrom": { "const": 8 },
+        "proposedScoreTo": { "const": 9 },
+        "directRegisterMutation": { "const": false },
+        "doesNotMutateRegister": { "const": true },
+        "canonicalRegisterMutationOwner": { "const": "later_internal_audit_95_promotion_pass" },
+        "scoreMovementBlockedUnlessAllCasesPass": { "const": true }
+      }
+    },
+    "rehearsalMatrix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultValidationMode",
+        "liveDeploymentRequiredForDefaultValidation",
+        "scenarios"
+      ],
+      "properties": {
+        "defaultValidationMode": { "const": "deterministic_rehearsal_fixture" },
+        "liveDeploymentRequiredForDefaultValidation": { "const": false },
+        "scenarios": {
+          "type": "array",
+          "minItems": 10,
+          "items": { "$ref": "#/$defs/scenario" }
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenarioId",
+        "category",
+        "description",
+        "gateIds",
+        "expectedResult",
+        "safeResultCodes",
+        "readinessImpact",
+        "proofRefs",
+        "restrictedEvidenceRefs",
+        "requiredForScore"
+      ],
+      "properties": {
+        "scenarioId": { "type": "string", "minLength": 1 },
+        "category": {
+          "enum": [
+            "accepted_baseline",
+            "second_ceremony",
+            "no_change",
+            "non_voting_change",
+            "operational_config_change",
+            "rollback",
+            "emergency_change",
+            "webclient_observed_proof",
+            "custody_impact",
+            "restricted_boundary"
+          ]
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "gateIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "expectedResult": { "enum": ["pass", "degraded", "blocked", "restricted_only"] },
+        "safeResultCodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "readinessImpact": {
+          "enum": [
+            "supports_score_proposal",
+            "records_residual_risk",
+            "blocks_score_proposal",
+            "preserves_private_boundary"
+          ]
+        },
+        "proofRefs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "restrictedEvidenceRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/restrictedEvidenceRef" }
+        },
+        "requiredForScore": { "type": "boolean" }
+      }
+    },
+    "restrictedEvidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["refId", "visibility", "hash", "payloadPublished"],
+      "properties": {
+        "refId": { "type": "string", "minLength": 1 },
+        "visibility": { "const": "restricted_reviewer" },
+        "hash": { "$ref": "#/$defs/sha256" },
+        "payloadPublished": { "const": false }
+      }
+    },
+    "negativeCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caseId", "mutation", "expectedDiagnostic"],
+      "properties": {
+        "caseId": { "type": "string", "minLength": 1 },
+        "mutation": { "type": "string", "minLength": 1 },
+        "expectedDiagnostic": { "type": "string", "minLength": 1 }
+      }
+    },
+    "packageLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetPackagePath", "expectedArtifacts", "expectedSecondCeremonyArtifacts"],
+      "properties": {
+        "targetPackagePath": {
+          "const": "Deployment-Proof-Packages/rehearsals/deployment-rollback-emergency/DRR-REHEARSAL-20260602-001/"
+        },
+        "expectedArtifacts": {
+          "type": "array",
+          "minItems": 8,
+          "items": { "$ref": "#/$defs/relativePath" }
+        },
+        "expectedSecondCeremonyArtifacts": {
+          "type": "array",
+          "minItems": 5,
+          "items": { "$ref": "#/$defs/relativePath" }
+        }
+      }
+    },
+    "publicSafety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publicOnlyValidation",
+        "forbiddenMaterialClasses",
+        "liveCredentialRequiredForDefaultValidation",
+        "directPrivateRepoDependency"
+      ],
+      "properties": {
+        "publicOnlyValidation": { "const": true },
+        "forbiddenMaterialClasses": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "liveCredentialRequiredForDefaultValidation": { "const": false },
+        "directPrivateRepoDependency": { "const": false }
+      }
+    },
+    "restrictedEvidenceBoundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["payloadPublished", "restrictedIndexPath", "allowedPublicFields"],
+      "properties": {
+        "payloadPublished": { "const": false },
+        "restrictedIndexPath": { "$ref": "#/$defs/relativePath" },
+        "allowedPublicFields": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "readinessOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["readinessFragment", "scoreProposal", "directRegisterMutation"],
+      "properties": {
+        "readinessFragment": { "$ref": "#/$defs/relativePath" },
+        "scoreProposal": { "$ref": "#/$defs/relativePath" },
+        "directRegisterMutation": { "const": false }
+      }
+    },
+    "downstreamConsumer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["consumerId", "role"],
+      "properties": {
+        "consumerId": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
